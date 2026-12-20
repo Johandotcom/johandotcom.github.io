@@ -511,10 +511,23 @@
       padding: 100px 20px;
       text-align: center;
       font-size: 0.85rem;
-      opacity: 0.7;
     }
+    footer p { opacity: 0.7; }
 
   </style>
+<style>
+/* new-site button: autofocus brackets lock on when you aim at it */
+.newsite{display:inline-block;position:relative;margin-top:48px;padding:15px 26px;border-radius:0;background:#c6c7c4;color:#16171b;border:1.5px solid #c6c7c4;text-decoration:none;font:700 1rem 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.newsite:hover,.newsite:focus-visible{background:#2335ff;border-color:#2335ff;color:#c6c7c4}
+.newsite::after{content:"";position:absolute;inset:-10px;opacity:0;transform:scale(1.35);transition:opacity .15s,transform .15s;pointer-events:none;background:
+linear-gradient(#c6c7c4,#c6c7c4) 0 0/16px 2px,linear-gradient(#c6c7c4,#c6c7c4) 0 0/2px 16px,linear-gradient(#c6c7c4,#c6c7c4) 100% 0/16px 2px,linear-gradient(#c6c7c4,#c6c7c4) 100% 0/2px 16px,
+linear-gradient(#c6c7c4,#c6c7c4) 0 100%/16px 2px,linear-gradient(#c6c7c4,#c6c7c4) 0 100%/2px 16px,linear-gradient(#c6c7c4,#c6c7c4) 100% 100%/16px 2px,linear-gradient(#c6c7c4,#c6c7c4) 100% 100%/2px 16px;background-repeat:no-repeat}
+.newsite:hover::after,.newsite:focus-visible::after{opacity:1;transform:scale(1)}
+/* leaving: extrusion layers slide across */
+.pn{position:fixed;top:0;bottom:0;left:-30vw;width:160vw;z-index:99999;transform:skewX(-14deg);pointer-events:none}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
 </head>
 
 <body oncontextmenu="return false">
@@ -924,6 +937,7 @@
   <footer>
     <p>No AI has been used in creating any of the works here.</p>
     <p>© JTV3D™ 2026</p>
+    <a href="new/" id="newsite" class="newsite">See the new site</a>
   </footer>
 
   <!-- VIDEO OVERLAY -->
@@ -1102,5 +1116,21 @@ if (imageOverlay && focusImage) {
 
   </script>
 
+<script>
+/* leaving the old site: five layers, dark to clay, slide across on the logo's diagonal */
+(function(){
+  var btn=document.getElementById('newsite'),busy=false;if(!btn)return;
+  var C=['#1a1b1f','#2b2c31','#4a4b50','#8a8b8e','#c6c7c4'];
+  btn.addEventListener('click',function(e){
+    if(busy||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    e.preventDefault();busy=true;document.body.style.overflow='hidden';
+    C.forEach(function(c,i){
+      var d=document.createElement('div');d.className='pn';d.style.background=c;d.style.transform='translateX(-160vw) skewX(-14deg)';document.body.appendChild(d);
+      d.animate([{transform:'translateX(-160vw) skewX(-14deg)'},{transform:'translateX(0) skewX(-14deg)'}],{duration:340,delay:i*40,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+    });
+    setTimeout(function(){try{sessionStorage.setItem('jtvslab','1')}catch(x){}location.href=btn.getAttribute('href')},520);
+  });
+})();
+</script>
 </body>
 </html>
